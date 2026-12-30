@@ -1,6 +1,6 @@
 // Tự tạo khi build. Lưu toàn bộ ứng dụng để chạy offline.
-const CACHE = 'louis-8440a46052d2';
-const FILES = ["./","./apple-touch-icon.png","./assets/index-DSWOiUZn.css","./assets/index-DjwwxrG0.js","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
+const CACHE = 'louis-6491f852ded3';
+const FILES = ["./","./apple-touch-icon.png","./assets/index-CzvJWBbJ.js","./assets/index-DSWOiUZn.css","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k.startsWith('louis-')).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('message', e => { if (e.data === 'skipWaiting') self.skipWaiting(); });
